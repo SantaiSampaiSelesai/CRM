@@ -241,6 +241,49 @@ describe("An administrator records the church's own member numbers", () => {
         });
     });
 
+    it("keeps the saved name when a re-imported row leaves the name cells blank", () => {
+        const surname = `${lastName}Blank`;
+        const group = `${surname} Study`;
+        const externalId = `${surname}-1`;
+        cy.intercept("POST", "**/admin/api/import/csv/execute").as("execute");
+
+        uploadCsv("blank-name.csv", `FirstName,LastName,ExternalPersonID\nKept,${surname},${externalId}\n`);
+        cy.get("#execute-import").click();
+        cy.wait("@execute").its("response.statusCode").should("eq", 200);
+        cy.get("#summary-imported").should("have.text", "1");
+
+        peopleByFirstName(surname).then(({ Kept }) => {
+            cy.freshAdminFormLogin({ path: "/login", visible: true, timeout: 10000 });
+            uploadCsv("blank-name-again.csv", [
+                "FirstName,LastName,ExternalPersonID,Email,Group",
+                `,,${externalId},blank-name@example.com,${group}`,
+                `New,,${surname}-2,,${group}`,
+            ].join("\n"));
+            cy.get("#import-group-type").select("Bible Study");
+            cy.get("#preview-import").click();
+            cy.get("#duplicate-review-rows tr").should("have.length", 1).and("contain.text", `Kept ${surname}`);
+            cy.get("#accept-duplicate-recommendations").click();
+            cy.get("#execute-group-import").click();
+            cy.wait("@execute").its("response.statusCode").should("eq", 200);
+            cy.get("#summary-imported").should("have.text", "0");
+            cy.get("#summary-updated").should("have.text", "1");
+            cy.get("#summary-skipped").should("have.text", "1");
+
+            cy.request(`/api/person/${Kept.Id}`).its("body").should("include", {
+                FirstName: "Kept",
+                LastName: surname,
+                Email: "blank-name@example.com",
+            });
+            cy.request("/api/groups/").its("body").then((groups) => {
+                const { Id } = groups.find(({ Name }) => Name === group);
+                cy.request(`/api/groups/${Id}/members`).its("body.Person2group2roleP2g2rs").should((members) => {
+                    expect(members.map(({ Person }) => Person.FirstName)).to.deep.eq(["Kept"]);
+                });
+                cy.makePrivateAdminAPICall("DELETE", `/api/groups/${Id}`, null, 200);
+            });
+        });
+    });
+
     it("preserves a custom-field mapping and distinguishes both columns in the template", () => {
         cy.visit("/admin/people/custom-fields");
         cy.get("#newFieldType").select("1");

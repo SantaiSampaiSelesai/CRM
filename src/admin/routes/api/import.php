@@ -509,6 +509,7 @@ function csvDuplicateReview(Reader $csv, array $mapping, ImportPersonMatcher $pe
         foreach (csvMappedCells($row, $mapping) as ['field' => $field, 'value' => $value]) {
             $data[$field] = InputUtils::sanitizeText($value);
         }
+        $data = $people->withSavedName($data);
         if (empty($data['FirstName']) || empty($data['LastName'])) {
             continue;
         }
@@ -1218,6 +1219,7 @@ $app->group('/api/import', function (RouteCollectorProxy $group): void {
                     }
                 }
 
+                $data = $people->withSavedName($data);
                 if (empty($data['FirstName']) || empty($data['LastName'])) {
                     $skips['noName']++;
                     continue;

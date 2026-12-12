@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 21:18+0000\n"
+"POT-Creation-Date: 2026-12-11 18:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -308,6 +308,12 @@ msgid "%d open deposits dated in this year. Close them so every gift is final be
 msgstr ""
 
 #, php-format
+msgid "%d original"
+msgid_plural "%d originals"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
 msgid "%d orphaned files were detected on your server."
 msgstr ""
 
@@ -348,6 +354,12 @@ msgstr[1] ""
 #, php-format
 msgid "%d queued"
 msgstr ""
+
+#, php-format
+msgid "%d receipt"
+msgid_plural "%d receipts"
+msgstr[0] ""
+msgstr[1] ""
 
 #, php-format
 msgid "%d releases available since your installed version."
@@ -5560,6 +5572,9 @@ msgstr ""
 
 #, php-format
 msgid "Deleted %d files, %d failed"
+msgstr ""
+
+msgid "Deleted Deposits"
 msgstr ""
 
 msgid "Deleted Files"
@@ -11828,9 +11843,6 @@ msgstr ""
 msgid "Missing required field: %s"
 msgstr ""
 
-msgid "Missing required fields: fullPath and sha1"
-msgstr ""
-
 #, php-format
 msgid "Missing required settings: %s"
 msgstr ""
@@ -12492,6 +12504,9 @@ msgid "No custom person fields have been added yet"
 msgstr ""
 
 msgid "No date between the first and last date matches the recurrence"
+msgstr ""
+
+msgid "No deleted deposits with payments were found."
 msgstr ""
 
 msgid "No deposit / create new deposit"
@@ -14168,6 +14183,9 @@ msgstr ""
 msgid "Payments only"
 msgstr ""
 
+msgid "Payments removed when their deposit was deleted"
+msgstr ""
+
 msgid "Pending"
 msgstr ""
 
@@ -15650,11 +15668,11 @@ msgid "Register export (.zip)"
 msgstr ""
 
 #, php-format
-msgid "Register exported: %1$d receipts, %2$d originals."
+msgid "Register exported: %1$s, %2$s."
 msgstr ""
 
 #, php-format
-msgid "Register for %1$d exported: %2$d receipts, %3$d originals."
+msgid "Register for %1$d exported: %2$s, %3$s."
 msgstr ""
 
 msgid "Register your family"
@@ -16346,9 +16364,6 @@ msgid "SHA-256 checksum"
 msgstr ""
 
 msgid "SHA-256 must be a 64-character hex string."
-msgstr ""
-
-msgid "SHA1 Hash"
 msgstr ""
 
 msgid "SMS Integration"
@@ -18981,6 +18996,9 @@ msgstr ""
 msgid "The device is signed out."
 msgstr ""
 
+msgid "The downloaded release does not match its published checksum. Please try again."
+msgstr ""
+
 msgid "The duplicate family has no members."
 msgstr ""
 
@@ -20047,6 +20065,9 @@ msgstr ""
 msgid "This family is not a pending self-registration"
 msgstr ""
 
+msgid "This field has no group. Select one to use it."
+msgstr ""
+
 msgid "This field is required"
 msgstr ""
 
@@ -20340,6 +20361,12 @@ msgid "This receipt was prepared but never issued, for example because the serve
 msgstr ""
 
 msgid "This receipt was prepared but never issued, so it has no original to download."
+msgstr ""
+
+msgid "This release has no published checksum, so it cannot be verified. Download it from GitHub and upgrade manually."
+msgstr ""
+
+msgid "This release is older than the installed version. Downgrades are not supported."
 msgstr ""
 
 msgid "This removes the login only. The person and their notes stay."

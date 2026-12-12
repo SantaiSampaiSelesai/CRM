@@ -489,6 +489,13 @@ describe('Upgrade via Restore', () => {
             });
             cy.request('/api/events/2').its('body.Title').should('eq', 'Legacy service with valid dates');
 
+            cy.visit('/event/dashboard?year=2007');
+            cy.get('#undated-events a[href$="/event/view/1"]').should('contain.text', 'Legacy service with zero dates');
+            cy.get('#undated-events .event-action-menu-placeholder[data-event-id="1"]').should('exist');
+            cy.get('#year option').should('have.length.greaterThan', 0).each(($option) => {
+                expect($option.val()).to.not.equal('');
+            });
+
             cy.visit('/people/dashboard');
             cy.title().should('include', 'Welcome to');
             cy.visit('/people/list');
